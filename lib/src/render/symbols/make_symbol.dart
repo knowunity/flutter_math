@@ -8,6 +8,7 @@ import '../../ast/symbols/symbols_extra.dart';
 import '../../ast/syntax_tree.dart';
 import '../../ast/types.dart';
 import '../../font/metrics/font_metrics.dart';
+import '../../widgets/math_selection_scope.dart';
 import '../layout/reset_dimension.dart';
 import 'make_composite.dart';
 
@@ -174,10 +175,13 @@ class MakeChar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final selection = MathSelectionScope.maybeOf(context);
     final charWidget = ResetDimension(
       height: characterMetrics?.height.cssEm.toLpUnder(options),
       depth: characterMetrics?.depth.cssEm.toLpUnder(options),
       child: RichText(
+        selectionRegistrar: selection?.registrar,
+        selectionColor: selection?.color,
         text: TextSpan(
           text: character,
           style: TextStyle(

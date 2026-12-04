@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../ast/options.dart';
 import '../../ast/size.dart';
+import '../../widgets/math_selection_scope.dart';
 
 /// Renders a run of text-mode symbols as one paragraph.
 ///
@@ -23,7 +24,10 @@ class MakeTextRun extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final selection = MathSelectionScope.maybeOf(context);
     return RichText(
+      selectionRegistrar: selection?.registrar,
+      selectionColor: selection?.color,
       text: TextSpan(
         text: text,
         style: TextStyle(
