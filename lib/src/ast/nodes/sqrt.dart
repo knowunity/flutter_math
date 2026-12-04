@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../render/constants.dart';
@@ -50,6 +49,8 @@ class SqrtNode extends SlotableNode {
           // indexOptions: indexResult?.options,
         ),
         children: <Widget>[
+          if (index != null)
+            CustomLayoutId(id: _SqrtPos.ind, child: indexResult!.widget),
           CustomLayoutId(
             id: _SqrtPos.base,
             child: MinDimension(
@@ -72,8 +73,6 @@ class SqrtNode extends SlotableNode {
               ),
             ),
           ),
-          if (index != null)
-            CustomLayoutId(id: _SqrtPos.ind, child: indexResult!.widget),
         ],
       ),
     );
